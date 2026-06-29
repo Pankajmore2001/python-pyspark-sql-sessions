@@ -71,28 +71,11 @@ def set_spark_env():
     os.environ["PYSPARK_DRIVER_PYTHON"] = current_python
 
     # ── JAVA_HOME: auto-detect (skip if already set) ───────────────────────────
-    if not os.environ.get("JAVA_HOME"):
-        java_exe = shutil.which("java")
-        if java_exe:
-            # java is at <JAVA_HOME>/bin/java  →  go up two levels
-            java_home = os.path.dirname(os.path.dirname(os.path.realpath(java_exe)))
-            os.environ["JAVA_HOME"] = java_home
-        else:
-            # Fallback: common locations on Windows / macOS / Linux
-            candidates = [
-                r"C:\Program Files\DBeaver\jre",
-                r"C:\Program Files\Java\jdk-11",
-                r"C:\Program Files\Microsoft\jdk-11.0.16.8-hotspot",
-                "/usr/lib/jvm/java-11-openjdk-amd64",
-                "/usr/lib/jvm/java-11-openjdk",
-                "/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home",
-            ]
-            for c in candidates:
-                if os.path.isdir(c):
-                    os.environ["JAVA_HOME"] = c
-                    break
+    # ── JAVA_HOME: Force Java 17 (Spark 3.5.x is compatible with Java 17) ──────
+    os.environ["JAVA_HOME"] = r"C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
 
-    java_home = os.environ.get("JAVA_HOME", "(not found — set JAVA_HOME manually)")
+    java_home = os.environ["JAVA_HOME"]
+
     print(f"[db_config] PYSPARK_PYTHON        = {current_python}")
     print(f"[db_config] JAVA_HOME             = {java_home}")
     print("[db_config] Spark environment variables set.")
@@ -116,7 +99,7 @@ def _find_pg_jar():
     # 1. pyspark installed in the running interpreter (most reliable)
     spec = importlib.util.find_spec("pyspark")
     if spec and spec.origin:
-        jars_dir = os.path.join(os.path.dirname(spec.origin), "jars")
+        jars_dir = r"D:\Hadoop\spark-3.5.5\jars"
         matches = glob.glob(os.path.join(jars_dir, jar_name))
         if matches:
             return matches[0]

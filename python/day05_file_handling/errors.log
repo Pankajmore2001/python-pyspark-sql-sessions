@@ -1,0 +1,4 @@
+2024-01-10 09:02:30 ERROR Database connection timeout after 30s
+2024-01-10 09:04:20 ERROR Failed to process payment for order #1234
+2024-01-10 09:06:45 ERROR Disk space below 10% threshold
+2024-01-10 09:09:12 ERROR API rate limit exceeded for service: payments
